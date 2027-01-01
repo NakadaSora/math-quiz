@@ -358,10 +358,14 @@ input:focus-visible+span{outline:3px solid var(--hl);box-shadow:0 0 0 2px var(--
   .mat{padding:0}
   .work{max-width:none}
   .stage{width:auto!important;height:auto!important;margin:0;transform:none!important}
-  .stage .sheet{position:static;visibility:visible!important;opacity:1!important;animation:none!important;box-shadow:none;width:210mm;height:296.9mm;margin:0;break-inside:avoid;break-after:page}
+  .stage .sheet{position:static;visibility:visible!important;opacity:1!important;animation:none!important;box-shadow:none;width:210mm;height:1100px;padding-bottom:4px;margin:0 auto;break-inside:avoid;break-after:page}      /* 下の余白だけを22px減らし、A4(1122px)より低くする。ぎりぎりだと次のページに白紙が出る */
   .stage .sheet:last-child,[data-out=q] #sheetQ{break-after:auto}
   [data-out=q] #sheetA,[data-out=a] #sheetQ{display:none}
   .cell,.part{background:none!important;box-shadow:none!important}
+}
+/* Safariは紙の大きさと余白の指定に従わないことがある。中身の幅に合わせて縮める動きを使い、幅を広く見せて(860px)1枚に収める */
+@supports (font:-apple-system-body) and (-webkit-appearance:none){
+  @media print{body{min-width:860px}}
 }
 </style>
 </head>
